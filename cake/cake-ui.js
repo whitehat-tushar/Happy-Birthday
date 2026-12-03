@@ -1,3 +1,8 @@
+import birthdayTrack from '../src/assets/happy-birthday-with-party-horn.mp3'
+import yayEffect from '../src/assets/kids-saying-yay-sound-effect_3.mp3'
+import partyBlowerEffect from '../src/assets/partyblower.mp3'
+
+const SONG_COUNTDOWN_SECONDS = 4
 
         // Store user name globally
         let userName = localStorage.getItem('birthdayUserName') || '';
@@ -14,6 +19,7 @@
         document.getElementById('song-countdown').style.display = 'none';
         document.getElementById('hold-reminder').style.display = 'none';
         const audio = document.getElementById('happy-birthday-audio');
+        audio.src = birthdayTrack;
         const personalizedNameElement = document.getElementById('personalized-name');
         document.getElementById('cake-recipient-name').textContent = userNameInput.value || 'Ridhi';
         window.setTimeout(() => document.getElementById('cake-sweet-reveal').classList.add('is-leaving'), 2450);
@@ -25,12 +31,12 @@
         const songCountdown = document.getElementById('song-countdown');
         const countdownNumber = document.getElementById('countdown-number');
         const countdownLabel = document.getElementById('countdown-label'); // برای تغییر متن
-        let songCountdownValue = 38;
+        let songCountdownValue = SONG_COUNTDOWN_SECONDS;
         let songCountdownInterval;
         
         // تابع شروع تایمر معکوس (به‌روزرسانی شده)
         function startSongCountdown() {
-            songCountdownValue = 38;
+            songCountdownValue = Math.ceil(audio.duration) || SONG_COUNTDOWN_SECONDS;
             countdownNumber.textContent = songCountdownValue;
             countdownLabel.innerHTML = `<span>Song Time</span><small>seconds remaining</small>`;
             songCountdown.style.display = 'flex';
@@ -228,41 +234,14 @@
             // توقف خودکار کنفتی بعد از پایان آهنگ
         }
         function playYayPartySound() {
-            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-            if (AudioContextClass) {
-                const soundContext = new AudioContextClass();
-                soundContext.resume().catch(() => {});
-                const master = soundContext.createGain();
-                master.gain.value = 0.22;
-                master.connect(soundContext.destination);
-
-                [560, 740, 990].forEach((frequency, index) => {
-                    const oscillator = soundContext.createOscillator();
-                    const envelope = soundContext.createGain();
-                    const startAt = soundContext.currentTime + index * 0.11;
-                    oscillator.type = 'triangle';
-                    oscillator.frequency.setValueAtTime(frequency, startAt);
-                    oscillator.frequency.exponentialRampToValueAtTime(frequency * 0.62, startAt + 0.16);
-                    envelope.gain.setValueAtTime(0.0001, startAt);
-                    envelope.gain.exponentialRampToValueAtTime(0.55, startAt + 0.015);
-                    envelope.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.2);
-                    oscillator.connect(envelope);
-                    envelope.connect(master);
-                    oscillator.start(startAt);
-                    oscillator.stop(startAt + 0.22);
-                });
-                window.setTimeout(() => soundContext.close().catch(() => {}), 900);
-            }
-
-            if ('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window) {
-                window.speechSynthesis.cancel();
-                const cheer = new SpeechSynthesisUtterance('Yay!');
-                cheer.lang = 'en-US';
-                cheer.pitch = 1.45;
-                cheer.rate = 1.08;
-                cheer.volume = 0.9;
-                window.speechSynthesis.speak(cheer);
-            }
+            const partyBlower = new Audio(partyBlowerEffect);
+            partyBlower.volume = 0.85;
+            partyBlower.play().catch(() => {});
+            window.setTimeout(() => {
+                const yay = new Audio(yayEffect);
+                yay.volume = 0.9;
+                yay.play().catch(() => {});
+            }, 180);
         }
 
         function launchBirthdayPoppers() {

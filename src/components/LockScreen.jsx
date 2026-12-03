@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { person } from '../data/siteData'
+import clickSound from '../assets/rizz-sound-effect.mp3'
+import wrongCodeSound from '../assets/faa.mp3'
+import yaySound from '../assets/kids-saying-yay-sound-effect_3.mp3'
 import './LockScreen.css'
 
 const HINTS = [
@@ -9,6 +12,12 @@ const HINTS = [
 ]
 const FLOATIES = ['\u2661', '\u2726', '\u{1F338}', '\u{1F48C}', '\u{1F9F8}', '\u{1F380}', '\u2661', '\u2728', '\u{1F497}', '\u{1F33C}', '\u{1F495}', '\u{1F4AE}']
 const FLOWERS = ['\u{1F338}', '\u{1F33C}', '\u{1F339}', '\u2728', '\u{1F49D}', '\u{1F380}']
+
+const playSound = (source, volume = 0.8) => {
+  const sound = new Audio(source)
+  sound.volume = volume
+  sound.play().catch(() => {})
+}
 
 export default function LockScreen({ onUnlock }) {
   const [code, setCode] = useState('')
@@ -23,6 +32,7 @@ export default function LockScreen({ onUnlock }) {
   const submit = (value) => {
     if (phase !== 'locked' || value.length !== 4) return
     if (value === '2004') {
+      playSound(yaySound, 0.9)
       setPhase('closing')
       window.setTimeout(() => {
         setPhase('celebrate')
@@ -30,6 +40,7 @@ export default function LockScreen({ onUnlock }) {
       }, 680)
       return
     }
+    playSound(wrongCodeSound, 0.9)
     attemptCount.current += 1
     setMessage(HINTS[Math.min(attemptCount.current - 1, HINTS.length - 1)])
     setShake(true)
@@ -67,6 +78,7 @@ export default function LockScreen({ onUnlock }) {
   }
 
   const makeSparkle = (event) => {
+    playSound(clickSound, 0.3)
     const bounds = event.currentTarget.getBoundingClientRect()
     const id = Date.now() + Math.random()
     const x = event.clientX - bounds.left

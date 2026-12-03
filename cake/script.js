@@ -965,7 +965,7 @@ function blowOutCandles() {
         if (ambientLightIntensity >= 0.1) {
             clearInterval(ambientInterval);
             ambientLight.intensity = 0.1;
-            showCongratulation();
+            window.setTimeout(showCongratulation, 3500);
         } else {
             ambientLight.intensity = ambientLightIntensity;
         }
