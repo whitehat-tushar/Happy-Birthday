@@ -1,0 +1,95 @@
+.lock-screen {
+  --ink: #65353d;
+  position: fixed;
+  z-index: 20000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 24px;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 16% 14%, rgba(255,255,255,.86), transparent 27%),
+    radial-gradient(ellipse at 88% 82%, rgba(248,174,187,.5), transparent 31%),
+    repeating-linear-gradient(0deg, transparent 0 39px, rgba(255,255,255,.42) 40px 41px),
+    #f9dfe1;
+  font-family: "Sriracha", cursive;
+  isolation: isolate;
+  touch-action: manipulation;
+}
+.lock-screen--closing { animation: lock-screen-soften .68s ease-in both; }
+.lock-screen--celebrate {
+  background-color:#feecea;
+  background-image:
+    linear-gradient(0deg, transparent 24%, rgba(255,255,255,.88) 25%, rgba(255,255,255,.88) 26%, transparent 27%, transparent 74%, rgba(255,255,255,.88) 75%, rgba(255,255,255,.88) 76%, transparent 77%),
+    linear-gradient(90deg, transparent 24%, rgba(255,255,255,.88) 25%, rgba(255,255,255,.88) 26%, transparent 27%, transparent 74%, rgba(255,255,255,.88) 75%, rgba(255,255,255,.88) 76%, transparent 77%);
+  background-size:80px 80px;
+}
+.celebrate-message { position:relative; z-index:1; padding:24px; text-align:center; animation: celebrate-arrive 1s cubic-bezier(.18,1.25,.32,1) both; }
+.celebrate-kicker { display:block; margin-bottom:15px; color:#9c5963; font-size:clamp(1rem,3vw,1.4rem); letter-spacing:.04em; opacity:0; animation: celebrate-kicker .7s .25s ease-out forwards; }
+.celebrate-message h1 { color:#c34760; font:700 clamp(3.2rem,11vw,7.5rem)/1 "Titan One", "Coiny", sans-serif; text-shadow:4px 5px 0 #fff, 7px 9px 0 rgba(151,60,79,.17); animation: celebrate-title 1.05s .35s cubic-bezier(.16,1.35,.3,1) both; }
+.celebrate-message p { margin-top:22px; color:#77434c; font-size:clamp(1rem,3.4vw,1.45rem); opacity:0; animation: celebrate-kicker .7s 1s ease-out forwards; }
+.celebrate-message p span { display:inline-block; animation: wink-wiggle 2s 1.5s ease-in-out infinite; }
+
+.lock-grain { position: absolute; inset: 0; opacity: .18; pointer-events: none; background-image: url('/stickers/paper-light.webp'); background-size: 420px; mix-blend-mode: multiply; }
+.lock-card {
+  width: min(100%, 390px);
+  position: relative;
+  z-index: 2;
+  padding: 42px 34px 30px;
+  text-align: center;
+  border: 2px solid rgba(101,53,61,.22);
+  border-radius: 32px 32px 27px 27px;
+  background: linear-gradient(145deg, rgba(255,253,245,.96), rgba(255,246,239,.93));
+  box-shadow: 0 26px 70px rgba(113,49,65,.17), 0 7px 0 rgba(211,142,153,.18), inset 0 0 0 7px rgba(255,255,255,.44);
+  animation: lock-arrive 1.35s cubic-bezier(.16,1.15,.3,1) both;
+  transform-origin: 50% 65%;
+}
+.lock-sticker { position: absolute; top: -30px; left: calc(50% - 31px); display:grid; place-items:center; width:62px; height:62px; border-radius:50%; font-size:28px; background:#fff8ee; border:2px solid #eac7c5; box-shadow:0 5px 14px #6a303022; animation: sticker-wiggle 5s ease-in-out infinite; }
+.lock-eyebrow { margin: 1px 0 0; color:#aa6a72; font-size:.92rem; letter-spacing:.08em; text-transform:uppercase; }
+.lock-card h1 { margin: 2px 0 0; font: 700 clamp(3rem, 15vw, 4.5rem)/1 "Dancing Script", cursive; color:#b74760; text-shadow:2px 3px 0 #f4d0d4; }
+.lock-card h1 span { display:inline-block; margin-left:8px; font: 1.6rem "Sriracha", cursive; animation: heart-pulse 2s ease-in-out infinite; }
+.lock-subtitle { margin: 11px 0 0; font-size:1rem; }
+.lock-tease { margin: 15px auto 0; color:#bd526b; font-size:1.02rem; line-height:1.45; animation: tease-pop .8s .3s cubic-bezier(.2,1.4,.4,1) both; }
+.lock-tease span { display:inline-block; transform-origin:65% 70%; animation: wink-wiggle 2.8s 1.2s ease-in-out infinite; }
+.lock-rule { display:flex; align-items:center; justify-content:center; gap:10px; margin:21px auto 16px; color:#d88391; }
+.lock-rule i { width:104px; height:1px; background:linear-gradient(90deg, transparent,#dbaab0,transparent); }
+.lock-prompt { font-size:.94rem; }
+.code-dots { display:flex; justify-content:center; gap:21px; margin:10px 0 18px; min-height:27px; color:#ca7182; }
+.code-dots span { width:22px; font-size:1.3rem; color:#d8bfc0; transition:transform .25s,color .25s; }
+.code-dots .filled { color:#c84461; transform:scale(1.25); }
+.lock-keypad { width:min(100%,246px); margin:auto; display:grid; grid-template-columns:repeat(3,1fr); gap:9px; }
+.lock-keypad button { aspect-ratio:1.32; border:1px solid #ead0cf; border-radius:17px; color:#77434c; background:rgba(255,255,255,.72); font:1.15rem "Sriracha",cursive; box-shadow:0 3px 0 #ead0cf; cursor:pointer; transition:transform .18s,background .2s,box-shadow .18s; -webkit-tap-highlight-color:transparent; }
+.lock-keypad button:hover { background:#fff0f1; transform:translateY(-2px) rotate(-1deg); }
+.lock-keypad button:active { transform:translateY(2px) scale(.94); box-shadow:0 1px 0 #ead0cf; }
+.lock-keypad button:focus-visible { outline:3px solid #dc8795; outline-offset:2px; }
+.lock-keypad button:nth-last-child(1) { color:#c34d68; }
+.lock-message { min-height:2.8em; margin:18px 0 4px; color:#a2495e; font-size:.94rem; line-height:1.4; }
+.lock-footnote { color:#ae898d; font: .72rem Inter,sans-serif; }
+.lock-footnote span { display:inline-block; animation: peek 2.4s ease-in-out infinite; }
+.lock-floaties { position:absolute; inset:0; pointer-events:none; }
+.lock-floaties span { position:absolute; color:rgba(186,91,112,.52); font-size:clamp(1.3rem,3vw,2.3rem); animation: drift 12s ease-in-out infinite alternate, float-twinkle 4s ease-in-out infinite; }
+.lock-floaties span:nth-child(1){left:7%;top:13%}.lock-floaties span:nth-child(2){left:24%;top:78%}.lock-floaties span:nth-child(3){left:84%;top:15%}.lock-floaties span:nth-child(4){left:91%;top:48%}.lock-floaties span:nth-child(5){left:10%;top:66%}.lock-floaties span:nth-child(6){left:74%;top:82%}.lock-floaties span:nth-child(7){left:48%;top:8%}.lock-floaties span:nth-child(8){left:54%;top:91%}.lock-floaties span:nth-child(9){left:3%;top:42%}.lock-floaties span:nth-child(10){left:94%;top:74%}.lock-floaties span:nth-child(11){left:36%;top:21%}.lock-floaties span:nth-child(12){left:67%;top:31%}
+.touch-sparkle { position:absolute; z-index:5; pointer-events:none; color:#d05b78; font-size:20px; animation: sparkle-pop .9s ease-out forwards; }
+.flower-burst { position:absolute; z-index:4; pointer-events:none; font-size:clamp(19px,3vw,32px); filter:drop-shadow(0 3px 3px rgba(126,55,74,.2)); animation: flower-boom 1.35s cubic-bezier(.16,.72,.3,1) var(--delay) both; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.is-shaking { animation: lock-shake .55s ease-in-out; }
+.is-closing { animation: lock-card-close .62s cubic-bezier(.55,.05,.8,.4) both; pointer-events:none; }
+@keyframes lock-arrive { 0%{opacity:0;transform:translateY(42px) scale(.68) rotate(-3deg)} 66%{opacity:1;transform:translateY(-7px) scale(1.045) rotate(1deg)} 84%{transform:translateY(3px) scale(.99) rotate(-.4deg)} 100%{opacity:1;transform:translateY(0) scale(1) rotate(0)} }
+@keyframes lock-card-close { to{opacity:0;transform:translateY(-28px) scale(.72) rotate(5deg);filter:blur(5px)} }
+@keyframes lock-screen-soften { 60%{filter:brightness(1.05)} 100%{filter:brightness(1)} }
+@keyframes celebrate-arrive { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+@keyframes celebrate-kicker { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+@keyframes celebrate-title { 0%{opacity:0;transform:scale(.55) rotate(-5deg)} 65%{opacity:1;transform:scale(1.08) rotate(2deg)} 84%{transform:scale(.97) rotate(-.6deg)} 100%{opacity:1;transform:scale(1) rotate(0)} }
+@keyframes tease-pop { 0%{opacity:0;transform:translateY(9px) scale(.75)} 70%{opacity:1;transform:translateY(-2px) scale(1.06)} 100%{opacity:1;transform:translateY(0) scale(1)} }
+@keyframes wink-wiggle { 0%,82%,100%{transform:rotate(0) scale(1)} 86%{transform:rotate(14deg) scale(1.25)} 91%{transform:rotate(-10deg) scale(1.2)} }
+@keyframes flower-boom { 0%{opacity:0;transform:translate(-50%,-50%) scale(.15) rotate(-35deg)} 14%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(8deg)} 100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.55) rotate(180deg)} }
+@keyframes sticker-wiggle { 0%,85%,100%{transform:rotate(0)} 90%{transform:rotate(9deg)} 95%{transform:rotate(-7deg)} }
+@keyframes heart-pulse { 50%{transform:scale(1.22) rotate(-8deg)} }
+@keyframes drift { from{transform:translate3d(0,0,0) rotate(-12deg)} to{transform:translate3d(18px,-28px,0) rotate(15deg)} }
+@keyframes float-twinkle { 0%,100%{opacity:.45} 50%{opacity:.95} }
+@keyframes sparkle-pop { from{opacity:1;transform:translate(-50%,-50%) scale(.5)} to{opacity:0;transform:translate(-50%,-150%) scale(1.6)} }
+@keyframes lock-shake { 20%,60%{transform:translateX(-7px)} 40%,80%{transform:translateX(7px)} }
+@keyframes peek { 0%,100%{transform:translateX(0)} 50%{transform:translateX(4px)} }
+@media(max-width:420px) { .lock-card{padding:39px 23px 25px}.lock-keypad{gap:7px}.lock-keypad button{border-radius:14px} }
+@media(prefers-reduced-motion:reduce) { .lock-screen *, .lock-screen *::before, .lock-screen *::after { animation-duration:.01ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important; } }

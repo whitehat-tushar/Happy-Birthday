@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ridhi's Birthday Cake</title>
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link href="style.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- New name input screen -->
+    <div id="name-input-screen" class="show">
+        <div class="input-container">
+            <h2><i class="fas fa-cake-candles"></i> Enter Your Name <i class="fas fa-cake-candles"></i></h2>
+            <p class="main-instruction">Type your name below to personalize your birthday celebration!</p>
+            <div class="input-wrapper">
+                <i class="fas fa-user-pen input-icon"></i>
+                <input type="text" id="user-name-input" placeholder="Enter your name here..." maxlength="20">
+            </div>
+            <button id="start-celebration-btn">
+                <i class="fas fa-sparkles"></i> Start Celebration! <i class="fas fa-party-horn"></i>
+            </button>
+            <p class="tip"><i class="fas fa-lightbulb"></i> Your name will appear in the birthday message</p>
+        </div>
+    </div>
+    <a class="cake-back-link" href="/" aria-label="Return to the birthday homepage">&#8592; Back to birthday page</a>
+    <section class="cake-sweet-reveal" id="cake-sweet-reveal" aria-live="polite">
+        <div class="cake-sweet-copy">
+            <span class="cake-sweet-kicker">A little wish, just for you</span>
+            <h1>Happy Birthday, <span id="cake-recipient-name">Ridhi</span>!</h1>
+            <p>Your very own birthday cake is waiting...</p>
+            <span class="cake-sweet-heart" aria-hidden="true">&#10084;</span>
+        </div>
+    </section>
+    <button class="cake-song-button" id="cake-song-button" type="button" aria-pressed="false">
+        <span aria-hidden="true">&#9835;</span> Play birthday song
+    </button>
+    <p class="cake-interaction-hint" id="cake-interaction-hint">Start the birthday song to begin your surprise</p>
+
+    <div id="volume-reminder">
+        <h2>Let's Celebrate! <i class="fas fa-confetti"></i></h2>
+        <p class="main-instruction"><i class="fas fa-music"></i> Turn up your volume and click to begin the birthday song!</p>
+        <p class="sub-instruction"><i class="fas fa-candle-holder"></i> After the music, blow out the candles!</p>
+        <p class="tip"> <i class="fas fa-hand-point-down"></i>
+            Tap or Click anywhere<br>to see the cake and start the song!
+    </p>
+    </div>
+    
+    <audio id="happy-birthday-audio" preload="auto">
+        <source src="/happy-birthday.mp3" type="audio/mpeg">
+    </audio>
+    
+    <div id="hold-reminder">
+        <h2><i class="fas fa-wand-magic-sparkles"></i> Make a Magical Wish! <i class="fas fa-wand-magic-sparkles"></i></h2>
+        <p class="main-instruction"><i class="fas fa-fire-flame-curved"></i> Now it's time to blow out the candles!</p>
+        <p class="sub-instruction"><i class="fas fa-seedling"></i> Make your secret birthday wish come true!</p>
+    </div>
+    
+    <!-- تایمر معکوس با قابلیت تغییر متن -->
+    <div class="song-countdown" id="song-countdown">
+        <div class="countdown-number" id="countdown-number">38</div>
+        <div class="countdown-label" id="countdown-label">
+            <span>Song Time</span>
+            <small>seconds remaining</small>
+        </div>
+    </div>
+    
+    <div id="congratulation-overlay">
+        <div id="congratulation-text">
+            <h3><i class="fas fa-gift"></i> Happy Birthday! <i class="fas fa-gift"></i></h3>
+            <!-- Personalized name will appear here -->
+            <h4 id="personalized-name"></h4>
+        </div>
+    </div>
+
+    <!-- کانواس جدید برای افکت کنفتی -->
+    <canvas id="confetti-canvas"></canvas>
+    
+    <script type="module" src="./cake-ui.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>

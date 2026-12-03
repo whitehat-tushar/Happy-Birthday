@@ -134,7 +134,7 @@ const OpeningAnimation = ({ animateOut }) => {
 
 
           <div className="MUNNA cakeText">
-            <h1 className="MUNNA cakeText-title">Happy {person.age}th Birthday!</h1>
+            <h1 className="MUNNA cakeText-title">Happy Birthday!</h1>
             <div className="MUNNA cakeText-name">{person.name} <div className="MUNNA cakeText-kitty-bow"></div></div>
           </div>
 

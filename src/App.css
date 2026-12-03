@@ -144,6 +144,34 @@ body {
     animation: rotateHeart 1s infinite linear;
 }
 
+.celebrate-cta {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 19px;
+    padding: 12px 30px;
+    border: 3px solid var(--color-black);
+    border-radius: 999px;
+    color: #fff;
+    background: linear-gradient(135deg, #d94865, #ff8290 58%, #f4a4a0);
+    box-shadow: 0 6px 0 #7d343d, 0 12px 22px rgba(125, 52, 61, .22);
+    font: 1.45rem "Coiny", "Sriracha", cursive;
+    text-decoration: none;
+    text-shadow: 1px 2px 0 rgba(95, 36, 47, .32);
+    transform: translateY(0);
+    transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+    animation: celebrate-cta-arrive .8s .9s cubic-bezier(.18,1.2,.3,1) both, celebrate-cta-glow 3.2s 2s ease-in-out infinite;
+    -webkit-tap-highlight-color: transparent;
+}
+.celebrate-cta:hover { transform: translateY(-4px) scale(1.04); box-shadow: 0 9px 0 #7d343d, 0 17px 28px rgba(125, 52, 61, .28); filter: saturate(1.12); }
+.celebrate-cta:active { transform: translateY(3px) scale(.98); box-shadow: 0 2px 0 #7d343d, 0 5px 12px rgba(125, 52, 61, .2); }
+.celebrate-cta:focus-visible { outline: 3px solid #7d343d; outline-offset: 4px; }
+.celebrate-cta-sparkle { font-size: 1rem; animation: rotateCricle 5s linear infinite; }
+@keyframes celebrate-cta-arrive { from { opacity: 0; transform: translateY(20px) scale(.82); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes celebrate-cta-glow { 0%, 100% { filter: drop-shadow(0 0 0 rgba(255, 150, 169, 0)); } 50% { filter: drop-shadow(0 0 12px rgba(255, 150, 169, .75)); } }
+
 #btn__letter:hover svg {
     animation: rotateHeart 1s infinite linear;
 }

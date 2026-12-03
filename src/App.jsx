@@ -9,6 +9,7 @@ import LoveLetter from './pages/LoveLetter'
 import Scrapbook from './pages/Scrapbook'
 import Test from './pages/Test'
 import OpeningAnimation from './components/OpeningAnimation'
+import LockScreen from './components/LockScreen'
 
 // Fixed presentation timings — not personal data, so they stay out of siteData.js.
 const OPENING_TIMINGS = {
@@ -30,6 +31,7 @@ const App = () => {
   const [loading, setLoading] = useState(true)
   const [showContent, setShowContent] = useState(false)
   const [animateOut, setAnimateOut] = useState(false)
+  const [unlocked, setUnlocked] = useState(() => sessionStorage.getItem('birthday-unlocked') === 'yes')
 
   useEffect(() => {
     let timers = []
@@ -57,7 +59,10 @@ const App = () => {
   return (
     <>
       {loading && <OpeningAnimation animateOut={animateOut} />}
-      {showContent && <RouterProvider router={router} />}
+      {showContent && (unlocked ? <RouterProvider router={router} /> : <LockScreen onUnlock={() => {
+        sessionStorage.setItem('birthday-unlocked', 'yes')
+        setUnlocked(true)
+      }} />)}
     </>
   )
 }
