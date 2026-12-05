@@ -20,7 +20,6 @@ const BLOW_DURATION = 500;
 
 // پارامترهای تزئین خامه و توت فرنگی
 const CREAM_COLOR = 0xFFF5F5;
-const STRAWBERRY_COLOR = 0xFF3366;
 const CREAM_HEIGHT = 0.3;
 const CREAM_DETAIL = 128;
 const STRAWBERRY_COUNT = 20;
@@ -122,7 +121,7 @@ function startBlowDetection() {
         }
         const averageVolume = sum / lowFreqCount / 255;
         
-        if (averageVolume > BLOW_THRESHOLD) {
+        if (allowBlowout && averageVolume > BLOW_THRESHOLD) {
             if (!isBlowing) {
                 isBlowing = true;
                 blowStartTime = Date.now();
@@ -280,53 +279,6 @@ function createSmokeParticles() {
     return smoke;
 }
 
-// تابع ایجاد توت فرنگی
-function createStrawberry() {
-    const group = new THREE.Group();
-    
-    // بدنه توت فرنگی (کره کشیده)
-    const bodyGeometry = new THREE.SphereGeometry(0.3, 32, 32, 0, Math.PI * 2, 0, Math.PI / 2);
-    bodyGeometry.scale(1, 1.5, 1);
-    const bodyMaterial = new THREE.MeshPhongMaterial({ 
-        color: STRAWBERRY_COLOR,
-        shininess: 100,
-        specular: 0x444444
-    });
-    const body = new THREE.Mesh(bodyGeometry, bodyMaterial);
-    body.castShadow = true;
-    group.add(body);
-    
-    // دانه‌های توت فرنگی
-    const seedGeometry = new THREE.SphereGeometry(0.02, 8, 8);
-    const seedMaterial = new THREE.MeshPhongMaterial({ color: 0xFFDDDD });
-    
-    for (let i = 0; i < 15; i++) {
-        const angle = (i / 15) * Math.PI * 2;
-        const height = Math.random() * 0.3 + 0.1;
-        const radius = 0.25 * (1 - height * 0.8);
-        
-        const seed = new THREE.Mesh(seedGeometry, seedMaterial);
-        seed.position.set(
-            Math.cos(angle) * radius,
-            height,
-            Math.sin(angle) * radius
-        );
-        seed.castShadow = true;
-        group.add(seed);
-    }
-    
-    // برگ توت فرنگی
-    const leafGeometry = new THREE.ConeGeometry(0.15, 0.1, 5);
-    const leafMaterial = new THREE.MeshPhongMaterial({ color: 0x228B22 });
-    const leaf = new THREE.Mesh(leafGeometry, leafMaterial);
-    leaf.position.y = 0.5;
-    leaf.rotation.x = Math.PI;
-    leaf.castShadow = true;
-    group.add(leaf);
-    
-    return group;
-}
-
 // تابع ایجاد قطره خامه
 function createCreamDrop() {
     const group = new THREE.Group();
@@ -453,37 +405,6 @@ function createCreamDecoration(baseRadius, yPosition) {
         creamDrop.rotation.y = Math.random() * Math.PI * 2;
         
         group.add(creamDrop);
-    }
-    
-    return group;
-}
-
-// تابع ایجاد توت فرنگی‌های روی کیک
-function createStrawberriesOnCake(baseRadius, yPosition, count) {
-    const group = new THREE.Group();
-    
-    for (let i = 0; i < count; i++) {
-        const angle = (i / count) * Math.PI * 2;
-        const radius = baseRadius + 0.15;
-        const heightOffset = Math.random() * 0.1;
-        
-        const strawberry = createStrawberry();
-        strawberry.position.set(
-            Math.cos(angle) * radius,
-            yPosition + heightOffset,
-            Math.sin(angle) * radius
-        );
-        
-        // چرخش و اندازه تصادفی
-        strawberry.rotation.y = Math.random() * Math.PI * 2;
-        const scale = 0.8 + Math.random() * 0.4;
-        strawberry.scale.setScalar(scale);
-        
-        // کمی کج کردن توت فرنگی‌ها
-        strawberry.rotation.x = Math.random() * 0.3 - 0.15;
-        strawberry.rotation.z = Math.random() * 0.3 - 0.15;
-        
-        group.add(strawberry);
     }
     
     return group;
@@ -783,16 +704,13 @@ camera.lookAt(cake.position);
 let holdTimeout;
 let allowBlowout = false;
 const holdReminder = document.getElementById('hold-reminder');
-const audio = document.getElementById("happy-birthday-audio");
 
-// Enable blowout after song plays
-audio.addEventListener('ended', function() {
-    holdReminder.style.display = 'flex';
-    setTimeout(function() {
-        holdReminder.classList.add('show');
-        initAudio();
-    }, 10);
+// Keep both microphone and press-and-hold blowing locked until the 17-second song countdown ends.
+window.addEventListener('birthday-countdown-complete', function() {
     allowBlowout = true;
+    holdReminder.style.display = 'flex';
+    holdReminder.classList.add('show');
+    initAudio();
 });
 
 // Hold events
@@ -915,7 +833,6 @@ function extinguishCandle(candle, speed) {
     
     const lights = candle.userData.lights;
     const flames = candle.userData.flames;
-    const flameMats = candle.userData.flameMaterials;
     
     let progress = 0;
     const extinguishInterval = setInterval(() => {
@@ -933,7 +850,7 @@ function extinguishCandle(candle, speed) {
                 activateSmoke(candle);
             }, 100);
         } else {
-            flames.forEach((flame, index) => {
+            flames.forEach((flame) => {
                 flame.material.opacity = 1 - progress;
                 flame.material.uniforms.isExtinguished.value = progress;
                 flame.scale.setScalar(1 - progress * 0.7);
@@ -958,6 +875,9 @@ function blowOutCandles() {
             extinguishCandle(candle, speed);
         }
     });
+
+    // Switch from the looping original song to the party-horn birthday track after the blowout.
+    window.setTimeout(() => window.playPartyHornTrack?.(), 1600);
     
     let ambientLightIntensity = ambientLight.intensity;
     const ambientInterval = setInterval(() => {
@@ -988,7 +908,7 @@ function render() {
     time += deltaTime;
     
     // Update flame materials
-    flameMaterials.forEach((material, index) => {
+    flameMaterials.forEach((material) => {
         if (material.uniforms && material.uniforms.time) {
             material.uniforms.time.value = time;
         }

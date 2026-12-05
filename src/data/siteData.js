@@ -21,8 +21,6 @@
 
 import portrait from '../assets/orihime.jpg';
 import stamp from '../assets/love.png';
-import heartLetter from '../assets/heart_letter.png';
-import mewmew from '../assets/mewmew.gif';
 
 /* ---------------------------------------------------------------------------
  * 1. The people
@@ -37,8 +35,8 @@ export const person = {
 };
 
 export const sender = {
-  name: 'Someone special',
-  signature: 'With love',
+  name: 'Tushar',
+  signature: 'Tushar',
 };
 
 /* ---------------------------------------------------------------------------
@@ -110,19 +108,19 @@ export const home = {
 
 export const memories = [
   {
-    title: 'The first hello',
-    date: 'Where it all began',
-    caption: 'A simple hello that quietly turned into the best part of my days.',
-    image: person.photo,
-    imageAlt: person.photoAlt,
-    imageFit: 'cover',
+    title: 'The first “Hi”',
+    date: '7 Jan · 00:33',
+    caption: 'One tiny “Hi” at 00:33 on 7 January — and somehow, the start of us.',
+    image: '/first-hi-chat.jpg',
+    imageAlt: 'The first Hi in our chat',
+    imageFit: 'contain',
   },
   {
     title: 'Late-night talks',
     date: '2 a.m. club',
     caption: 'Conversations that never felt long enough, even when the sun came up.',
-    image: mewmew,
-    imageAlt: 'A tiny cat holding a heart',
+    image: '/late-night-talks.jpg',
+    imageAlt: 'A scrapbook collage of late-night chats and video calls',
     imageFit: 'contain',
   },
   {
@@ -137,25 +135,25 @@ export const memories = [
     title: 'Flowers for you',
     date: 'Just because',
     caption: 'A tiny bouquet for the girl who makes absolutely everything bloom.',
-    image: '/stickers/sticker-3.webp',
-    imageAlt: 'Pressed flower bouquet sticker',
-    imageFit: 'contain',
+    image: '/flowers-for-you.jpg',
+    imageAlt: 'A pink flower held in a hand',
+    imageFit: 'cover',
   },
   {
     title: 'The little things',
-    date: 'Kept on purpose',
-    caption: 'Songs, screenshots, inside jokes, and moments I kept because they were ours.',
-    image: heartLetter,
-    imageAlt: 'A fabric heart with a stitched arrow',
+    date: 'Our little playlist',
+    caption: 'A playlist, a thousand memories, and all the tiny things that feel like us.',
+    image: '/little-things-playlist.jpg',
+    imageAlt: 'A scrapbook collage of Tushar and Bubu, their playlist, and favorite moments',
     imageFit: 'cover',
   },
   {
     title: 'Your main-character era',
     date: 'Your special day',
-    caption: 'Glasses on, peace sign up, absolutely unstoppable. The world is yours.',
-    image: '/stickers/cat-glasses.webp',
-    imageAlt: 'A cat wearing glasses and a bow',
-    imageFit: 'contain',
+    caption: 'This main-character look? I will bring it back.',
+    image: '/main-character-era.jpg',
+    imageAlt: 'A confident mirror selfie with a playful pose',
+    imageFit: 'cover',
   },
 ];
 
@@ -165,14 +163,14 @@ export const memories = [
 
 export const timeline = [
   {
-    date: 'Day one',
-    title: 'The first hello',
-    text: 'One message. No idea that it would become the start of something I would want to remember forever.',
+    date: '7 Jan · 00:33',
+    title: 'The first “Hi”',
+    text: 'At 00:33 on 7 January, one little “Hi” started a conversation that became a story I want to keep forever.',
   },
   {
-    date: 'Soon after',
-    title: 'The first real laugh',
-    text: 'The kind of laugh that makes you forget what you were worried about. I knew I wanted more of that sound.',
+    date: '23 May · 12:41',
+    title: 'The first glimpse',
+    text: 'I first saw you in that dark red top, and suddenly I had a ton of shyness and no idea how to act.',
   },
   {
     date: 'Somewhere in between',
@@ -242,5 +240,5 @@ export const scrapbook = {
   title: 'Our Scrapbook',
   intro:
     'Some people are made of moments. This is a handful of mine with you — the memories, the tiny milestones, the wishes, and the stickers I could not resist.',
-  footer: 'Made with love, a little bit of code, and far too many stickers.',
+  footer: 'Made by Tushar, with a little bit of code and far too many stickers.',
 };

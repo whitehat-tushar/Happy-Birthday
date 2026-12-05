@@ -156,7 +156,10 @@ const Home = () => {
             <a
               className="celebrate-cta"
               href="/cake/index.html"
-              onClick={() => window.localStorage.setItem('birthdayUserName', person.name)}
+              onClick={() => {
+                window.localStorage.setItem('birthdayUserName', person.name)
+                window.sessionStorage.setItem('startBirthdaySong', 'yes')
+              }}
             >
               <span aria-hidden="true">{'\u{1F382}'}</span> Celebrate!
               <span className="celebrate-cta-sparkle" aria-hidden="true">{'\u2728'}</span>

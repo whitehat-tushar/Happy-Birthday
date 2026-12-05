@@ -12,13 +12,16 @@ const HeartTransition = ({ children }) => {
     if (previousLocation.current === location.key) return
 
     previousLocation.current = location.key
-    setShowTransition(true)
+    const frame = requestAnimationFrame(() => setShowTransition(true))
 
     const timer = setTimeout(() => {
       setShowTransition(false)
     }, 5000)
 
-    return () => clearTimeout(timer)
+    return () => {
+      cancelAnimationFrame(frame)
+      clearTimeout(timer)
+    }
   }, [location.key])
 
   return (

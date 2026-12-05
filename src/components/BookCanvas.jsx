@@ -102,7 +102,7 @@ const BookCanvas = ({ active, setActive }) => {
 
           <span className="notebook-tape" aria-hidden="true" />
           <span className="notebook-label" aria-hidden="true">
-            MADE WITH LOVE ♥
+            MADE BY TUSHAR ♥
           </span>
 
           <svg className="deco-shape top-right-star" viewBox="0 0 100 100" aria-hidden="true">

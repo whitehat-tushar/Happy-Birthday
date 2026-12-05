@@ -1,8 +1,8 @@
-import birthdayTrack from '../src/assets/happy-birthday-with-party-horn.mp3'
+import partyBirthdayTrack from '../src/assets/happy-birthday-with-party-horn.mp3'
 import yayEffect from '../src/assets/kids-saying-yay-sound-effect_3.mp3'
 import partyBlowerEffect from '../src/assets/partyblower.mp3'
 
-const SONG_COUNTDOWN_SECONDS = 4
+const SONG_COUNTDOWN_SECONDS = 17
 
         // Store user name globally
         let userName = localStorage.getItem('birthdayUserName') || '';
@@ -19,7 +19,8 @@ const SONG_COUNTDOWN_SECONDS = 4
         document.getElementById('song-countdown').style.display = 'none';
         document.getElementById('hold-reminder').style.display = 'none';
         const audio = document.getElementById('happy-birthday-audio');
-        audio.src = birthdayTrack;
+        // Keep the original birthday song that shipped with the project.
+        audio.src = '/happy-birthday.mp3';
         const personalizedNameElement = document.getElementById('personalized-name');
         document.getElementById('cake-recipient-name').textContent = userNameInput.value || 'Ridhi';
         window.setTimeout(() => document.getElementById('cake-sweet-reveal').classList.add('is-leaving'), 2450);
@@ -33,13 +34,19 @@ const SONG_COUNTDOWN_SECONDS = 4
         const countdownLabel = document.getElementById('countdown-label'); // برای تغییر متن
         let songCountdownValue = SONG_COUNTDOWN_SECONDS;
         let songCountdownInterval;
+        let songCountdownStarted = false;
         
         // تابع شروع تایمر معکوس (به‌روزرسانی شده)
         function startSongCountdown() {
-            songCountdownValue = Math.ceil(audio.duration) || SONG_COUNTDOWN_SECONDS;
+            if (songCountdownStarted) return;
+            songCountdownStarted = true;
+            songCountdownValue = SONG_COUNTDOWN_SECONDS;
             countdownNumber.textContent = songCountdownValue;
-            countdownLabel.innerHTML = `<span>Song Time</span><small>seconds remaining</small>`;
+            countdownLabel.innerHTML = `<span>Birthday song</span><small>candles unlock in</small>`;
             songCountdown.style.display = 'flex';
+
+            // The song continues after the countdown, until the candle scene changes.
+            audio.loop = true;
             
             songCountdownInterval = setInterval(() => {
                 songCountdownValue--;
@@ -47,12 +54,9 @@ const SONG_COUNTDOWN_SECONDS = 4
                 
                 if (songCountdownValue <= 0) {
                     clearInterval(songCountdownInterval);
-                    // وقتی آهنگ تموم شد → نمایش "Wait..."
-                    countdownNumber.textContent = '★';
-                    countdownLabel.innerHTML = `
-                        <span style="font-size: 1.1em; font-weight: bold;">Wait...</span>
-                        <small>getting ready</small>
-                    `;
+                    countdownNumber.textContent = '🎤';
+                    countdownLabel.innerHTML = '<span>Make a wish!</span><small>blow out the candles</small>';
+                    window.dispatchEvent(new CustomEvent('birthday-countdown-complete'));
                 }
             }, 1000);
         }
@@ -287,33 +291,55 @@ const SONG_COUNTDOWN_SECONDS = 4
 
         window.launchBirthdayPoppers = launchBirthdayPoppers;
 
-        const cakeSongButton = document.getElementById('cake-song-button');
         const cakeInteractionHint = document.getElementById('cake-interaction-hint');
+        const cakeSongButton = document.getElementById('cake-song-button');
         let cakeSongStarted = false;
+        let cakeCountdownStarted = false;
 
         async function startBirthdaySong() {
+            if (cakeSongStarted) return;
+            if (!cakeCountdownStarted) {
+                cakeCountdownStarted = true;
+                startSongCountdown();
+                startConfetti();
+            }
+
             try {
+                audio.loop = true;
                 await audio.play();
-                if (!cakeSongStarted) {
-                    cakeSongStarted = true;
-                    startSongCountdown();
-                    startConfetti();
-                }
+                cakeSongStarted = true;
                 cakeSongButton.hidden = true;
-                cakeInteractionHint.textContent = 'Enjoy your song... your candles will be ready when it ends.';
+                cakeInteractionHint.textContent = 'Your birthday song is playing. Candles unlock when the timer ends.';
             } catch {
                 cakeSongButton.textContent = 'Tap to start the birthday song';
                 cakeSongButton.hidden = false;
                 cakeSongButton.classList.add('is-visible');
+                cakeInteractionHint.textContent = 'Your timer is running. Tap the button to start the song if it stayed quiet.';
             }
         }
 
-        cakeSongButton.addEventListener('click', startBirthdaySong);
-        window.setTimeout(startBirthdaySong, 550);
+        function playPartyHornTrack() {
+            audio.pause();
+            audio.loop = false;
+            audio.currentTime = 0;
+            audio.src = partyBirthdayTrack;
+            audio.load();
+            audio.play().catch(() => {});
+        }
 
-        audio.addEventListener('ended', () => {
-            cakeSongButton.hidden = true;
-            cakeInteractionHint.textContent = 'Make a wish, then press and hold to blow out your candles';
-            cakeInteractionHint.classList.add('is-visible');
+        window.playPartyHornTrack = playPartyHornTrack;
+        cakeSongButton.addEventListener('click', startBirthdaySong);
+        window.addEventListener('birthday-countdown-complete', () => {
+            cakeInteractionHint.textContent = 'Your wish is ready! Press and hold to blow out the candles.';
         });
+        cakeInteractionHint.textContent = 'Your birthday song starts with Celebrate!';
+        cakeSongButton.hidden = true;
+
+        if (sessionStorage.getItem('startBirthdaySong') === 'yes') {
+            sessionStorage.removeItem('startBirthdaySong');
+            window.setTimeout(startBirthdaySong, 350);
+        } else {
+            cakeSongButton.hidden = false;
+            cakeSongButton.classList.add('is-visible');
+        }
         // ============================================================

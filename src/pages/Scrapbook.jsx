@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import confetti from 'canvas-confetti'
 import { memories, person, reasons, scrapbook, timeline, wishes } from '../data/siteData'
 import '../Scrapbook.css'
 
@@ -55,6 +54,7 @@ const NAV_ITEMS = [
   { id: 'reasons', label: 'Reasons' },
   { id: 'wish-jar', label: 'Wish Jar' },
   { id: 'sticker-wall', label: 'Stickers' },
+  { id: 'voice-note', label: 'Voice note' },
 ]
 
 const SECTIONS = {
@@ -341,7 +341,7 @@ const Scrapbook = () => {
             />
           </svg>
           <div className="hero-photo">
-            <img src={person.photo} alt="" />
+            <img src="/scrapbook-header.jpg" alt="" />
           </div>
           <img className="hero-tape" src={TAPE[0]} alt="" />
           <img className="hero-sticker hero-sticker--rose" src="/stickers/sticker-1.webp" alt="" />
@@ -513,17 +513,29 @@ const Scrapbook = () => {
         <span id="sticker-wall" className="scrapbook-anchor" aria-hidden="true"></span>
         <SectionHeading id="sticker-wall-title" {...SECTIONS.stickers} />
 
-        <div className="sticker-wall" data-reveal>
-          {STICKER_WALL.map((sticker, index) => (
-            <figure
-              className="sticker-tile"
-              key={sticker.src}
-              style={{ '--rotate': `${STICKER_ROTATIONS[index % STICKER_ROTATIONS.length]}deg` }}
-            >
-              <img src={sticker.src} alt="" loading="lazy" />
-              <figcaption>{sticker.caption}</figcaption>
-            </figure>
-          ))}
+        <div className="sticker-wall-layout">
+          <div className="sticker-wall" data-reveal>
+            {STICKER_WALL.map((sticker, index) => (
+              <figure
+                className="sticker-tile"
+                key={sticker.src}
+                style={{ '--rotate': `${STICKER_ROTATIONS[index % STICKER_ROTATIONS.length]}deg` }}
+              >
+                <img src={sticker.src} alt="" loading="lazy" />
+                <figcaption>{sticker.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+
+          <aside className="voice-note-card" id="voice-note" data-reveal aria-labelledby="voice-note-title">
+            <span className="voice-note-card__kicker">A little something from Tushar</span>
+            <h3 id="voice-note-title">Your birthday confession 💌</h3>
+            <p>A message from me, saved here just for you. Press play whenever you need to hear it.</p>
+            <video controls playsInline preload="metadata" poster="/tushu-has-something-to-say.jpg" aria-label="Tushar's birthday confession">
+              <source src="/birthday-confession.mp4" type="video/mp4" />
+              Your browser does not support video playback.
+            </video>
+          </aside>
         </div>
       </section>
 

@@ -22,6 +22,3 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-
-# Temporary upstream clone used while vendoring the cake experience
-cake-source/

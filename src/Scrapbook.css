@@ -692,7 +692,7 @@ html {
     height: 100%;
     min-height: 232px;
     transform-style: preserve-3d;
-    transition: transform 0.72s cubic-bezier(0.2, 0.8, 0.3, 1);
+    transition: transform 1.5s cubic-bezier(0.3, 0.7, 0.25, 1);
 }
 
 .reason-card.is-flipped .reason-card__inner {
@@ -1004,6 +1004,64 @@ html {
     gap: clamp(1rem, 2.4vw, 1.5rem);
 }
 
+.sticker-wall-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.8fr);
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+.voice-note-card {
+    position: relative;
+    padding: clamp(1.25rem, 3vw, 1.8rem);
+    background: var(--paper);
+    border: 1px solid #e6d8be;
+    border-radius: 8px;
+    box-shadow: 0 12px 24px rgba(90, 55, 45, 0.13);
+    transform: rotate(0.7deg);
+}
+
+.voice-note-card::before {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    width: 96px;
+    height: 24px;
+    background: rgba(217, 179, 108, 0.55);
+    content: '';
+    transform: translateX(-50%) rotate(-3deg);
+}
+
+.voice-note-card__kicker {
+    color: var(--rose-deep);
+    font-family: "Sriracha", cursive;
+    font-size: 0.85rem;
+}
+
+.voice-note-card h3 {
+    margin: 0.35rem 0 0.5rem;
+    color: var(--wine);
+    font-family: "Sriracha", cursive;
+    font-size: clamp(1.2rem, 2vw, 1.55rem);
+}
+
+.voice-note-card p {
+    margin: 0 0 1rem;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.voice-note-card video {
+    display: block;
+    width: 100%;
+    max-height: 380px;
+    aspect-ratio: 9 / 16;
+    border-radius: 6px;
+    background: #2b2023;
+    object-fit: contain;
+}
+
 .sticker-tile {
     margin: 0;
     padding: 14px 12px 12px;
@@ -1203,11 +1261,19 @@ html {
     .wish-jar {
         max-width: 220px;
     }
+
+    .sticker-wall-layout {
+        grid-template-columns: minmax(0, 1.2fr) minmax(240px, 0.8fr);
+    }
 }
 
 @media screen and (max-width: 760px) {
     .scrapbook-bar__note {
         display: none;
+    }
+
+    .sticker-wall-layout {
+        grid-template-columns: 1fr;
     }
 
     .timeline-spine {
